@@ -1,5 +1,5 @@
 import api from "./api";
-import { setAccessToken } from "./tokenService";
+import { setAccessToken,setRefreshToken } from "./tokenService";
 
 export interface LoginCredentials {
     username: string;
@@ -26,6 +26,7 @@ export const login = async (
     );
 
     setAccessToken(response.data.accessToken)
+    setRefreshToken(response.data.refreshToken)
 
     return response.data;
 }

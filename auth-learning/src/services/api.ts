@@ -2,7 +2,7 @@ import axios, {
     type AxiosError,
     type InternalAxiosRequestConfig,
 } from "axios"
-import { clearAccessToken, getAccessToken, setAccessToken } from "./tokenService"
+import { clearTokens,getRefreshToken, getAccessToken, setAccessToken, setRefreshToken } from "./tokenService"
 
 
 interface RetryConfig extends InternalAxiosRequestConfig {
@@ -60,22 +60,30 @@ api.interceptors.response.use(
         originalRequest._retry = true;
 
         try{
+            const refreshToken = getRefreshToken();
+
+            if (!refreshToken) {
+                throw new Error("Refresh token not available");
+            }
             const response = await refreshApi.post<{
                 accessToken: string;
                 refreshToken: string;
             }>("/auth/refresh", {
+                refreshToken,
                 expiresInMins: 1,
             });
             const newAccessToken = response.data.accessToken;
+            const newRefreshToken = response.data.refreshToken;
 
             setAccessToken(newAccessToken);
+            setRefreshToken(newRefreshToken);
 
             originalRequest.headers.Authorization = 
                 `Bearer ${newAccessToken}`;
 
             return api(originalRequest)
         } catch(refreshError){
-            clearAccessToken();
+            clearTokens();
             return Promise.reject(refreshError);
         }
     }
