@@ -2,7 +2,6 @@
 import { useState } from "react";
 import {
   useForm,
-  Controller,
   FormProvider,
 } from "react-hook-form";
 
@@ -13,7 +12,6 @@ import axios from "axios";
 import {
   Box,
   Button,
-  TextField,
   Typography,
   Alert,
 } from "@mui/material";
@@ -53,7 +51,6 @@ function LoginForm() {
 
   // 3. Initialize RHF
   const {
-    control,
     handleSubmit,
     setValue,
     getValues,

@@ -18,7 +18,7 @@ function UsernameField() {
           error={!!fieldState.error}
           helperText={fieldState.error?.message}
           fullWidth
-          sx={{ mt: 2, backgroundColor: "white" }}
+          sx={{ mt: 2, backgroundColor: "white" ,width: "maxwidth"}}
         />
       )}
     />
